@@ -9,15 +9,33 @@
   overflow: hidden;
 }
 
-/* ── Brand ── */
-.brand {
+/* ── Header ── */
+.site-header {
   position: absolute;
   top: 1.5rem;
   left: 1.5rem;
+  right: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  z-index: 1;
+}
+
+.page-scroll .site-header {
+  position: sticky;
+  top: 0;
+  left: auto;
+  right: auto;
+  padding: 1.5rem;
+  background: #000;
+}
+
+.brand {
   display: flex;
   flex-direction: column;
   line-height: 1.1;
-  z-index: 1;
+  color: inherit;
+  text-decoration: none;
 }
 
 .brand-name {
@@ -31,6 +49,22 @@
   font-weight: 300;
   opacity: 0.6;
   letter-spacing: 0.08em;
+}
+
+.nav-link {
+  color: inherit;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible,
+.nav-link.active {
+  opacity: 1;
 }
 
 /* ── Hero / cycling text ── */
@@ -107,35 +141,39 @@
   font-style: italic;
 }
 
-/* ── Newsletter ── */
-.newsletter {
-  padding: 1.5rem 2rem;
-  text-align: center;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+/* ── Philosophy ── */
+.page-scroll {
+  height: auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: visible;
 }
 
-.newsletter-prompt {
-  font-size: 1rem;
-  margin-bottom: 0.5rem;
-  opacity: 0.7;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  font-weight: 300;
-}
-
-.beehiiv-embed {
-  width: 100%;
-  max-width: 480px;
+.philosophy {
+  max-width: 84rem;
   margin: 0 auto;
+  padding: 3rem 1.5rem 5rem;
 }
 
-/* ── Mobile adjustments ── */
-@media (max-width: 480px) {
-  .newsletter-form {
-    flex-direction: column;
-  }
+.philosophy-title {
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  margin-bottom: 2rem;
+}
 
-  .newsletter-button {
-    width: 100%;
-  }
+.philosophy p {
+  font-size: clamp(1.05rem, 2.2vw, 1.2rem);
+  font-weight: 300;
+  line-height: 1.75;
+  opacity: 0.85;
+}
+
+.philosophy strong {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.philosophy p + p {
+  margin-top: 1.5rem;
 }
